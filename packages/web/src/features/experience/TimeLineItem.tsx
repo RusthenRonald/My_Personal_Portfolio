@@ -1,17 +1,39 @@
+import { type CSSProperties } from 'react'
+import { type MotionValue, motion, useTransform } from 'motion/react'
 import { type Experience } from './data'
+import BrandIcon from '../../components/ui/BrandIcon'
 
 interface TimelineItemProps {
   experience: Experience
   index:      number
   lang:       'pt' | 'en'
+  /** 0 → 1 as the spotlight travels down the timeline. */
+  spotlight:  MotionValue<number>
+  /** How many items share the timeline, used to size each one's slice. */
+  total:      number
 }
 
-export default function TimelineItem({ experience, index, lang }: TimelineItemProps) {
+export default function TimelineItem({
+  experience, index, lang, spotlight, total,
+}: TimelineItemProps) {
   const isLeft = index % 2 === 0
 
+  // Each item owns a slice of the travel; intensity peaks at its centre and
+  // falls off either side, so the light sweeps rather than switches.
+  const center  = (index + 0.5) / total
+  const falloff = Math.max(0.9 / total, 0.2)
+
+  const intensity = useTransform(
+    spotlight,
+    [center - falloff, center, center + falloff],
+    [0, 1, 0],
+    { clamp: true },
+  )
+
   return (
-    <div
+    <motion.div
       className={`relative grid grid-cols-1 md:grid-cols-[1fr_40px_1fr] items-start gap-0`}
+      style={{ '--spot': intensity } as CSSProperties}
     >
       <div className={`pb-10 md:pr-10 ${isLeft ? 'md:block' : 'md:block md:invisible'}`}>
         {isLeft && (
@@ -21,7 +43,7 @@ export default function TimelineItem({ experience, index, lang }: TimelineItemPr
 
       <div className="hidden md:flex flex-col items-center">
         <div
-          className="w-4 h-4 rounded-full border-4 shrink-0 z-10 mt-5"
+          className="spotlight-dot w-4 h-4 rounded-full border-4 shrink-0 z-10 mt-5"
           style={{
             background:   'var(--color-accent)',
             borderColor:  'var(--color-bg)',
@@ -49,7 +71,7 @@ export default function TimelineItem({ experience, index, lang }: TimelineItemPr
         />
         <Card experience={experience} lang={lang} align="left" />
       </div>
-    </div>
+    </motion.div>
   )
 }
 
@@ -62,10 +84,10 @@ interface CardProps {
 function Card({ experience, lang, align }: CardProps) {
   return (
     <div
-      className={`rounded-2xl border border-[var(--color-line)] p-6
+      className={`spotlight-card relative rounded-2xl border p-6
         bg-[var(--color-surface)]
-        transition-all duration-300
-        hover:-translate-y-1 hover:border-[var(--color-accent)]
+        transition-transform duration-300
+        hover:-translate-y-1
         ${align === 'right' ? 'text-right' : 'text-left'}`}
     >
       <span className="font-mono text-[11px] tracking-[0.08em] uppercase text-[var(--color-accent)]">
@@ -99,7 +121,7 @@ function Card({ experience, lang, align }: CardProps) {
             className="inline-flex items-center gap-1.5 font-mono text-[11px] px-2.5 py-1 rounded-md
               border border-[var(--color-line)] text-[var(--color-muted)]"
           >
-            <Icon className="w-3.5 h-3.5 shrink-0" />
+            <BrandIcon icon={Icon} name={name} className="w-3.5 h-3.5 shrink-0" />
             {name}
           </span>
         ))}
