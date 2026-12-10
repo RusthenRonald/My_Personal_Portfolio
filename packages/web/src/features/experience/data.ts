@@ -4,8 +4,10 @@ import {
   SiFastapi,
   SiFigma,
   SiNextdotjs,
+  SiOpenjdk,
   SiPython,
   SiReact,
+  SiSpringboot,
   SiStorybook,
   SiTailwindcss,
   SiTypescript,
@@ -23,6 +25,10 @@ export type Experience = {
   location: string
   description: { pt: string; en: string }
   stack:    Tech[]
+  /** Year the role started. */
+  startYear: number
+  /** Year the role ended, or null when it is ongoing. */
+  endYear:   number | null
 }
 
 export const experienceData: Experience[] = [
@@ -42,6 +48,8 @@ export const experienceData: Experience[] = [
       { name: 'Machine Learning', icon: BrainCircuit },
       { name: 'Figma', icon: SiFigma },
     ],
+    startYear: 2025,
+    endYear:   2025,
   },
   {
     period:   { pt: 'Agosto 2025 — Atualmente', en: 'Agosto 2025  — Present' },
@@ -62,5 +70,44 @@ export const experienceData: Experience[] = [
       { name: 'Tailwind CSS', icon: SiTailwindcss },
       { name: 'TypeScript', icon: SiTypescript },
     ],
+    startYear: 2025,
+    endYear:   null,
+  },
+  {
+    period:   { pt: 'Novembro 2026 — Atualmente', en: 'November 2026 — Present' },
+    role:     { pt: 'Desenvolvedor Back-End', en: 'Back-End Developer' },
+    company:  'Banese – Banco do Estado de Sergipe',
+    location: 'Aracaju, Sergipe',
+    description: {
+      pt: 'Atualmente, atuo no time de Back-End do Banese, participando do desenvolvimento e manutenção de soluções e sistemas bancários. Trabalho com Java e Spring Boot, contribuindo para a implementação de funcionalidades, construção de APIs e desenvolvimento de soluções robustas e escaláveis.',
+      en: 'I am currently part of the Back-End team at Banese, working on the development and maintenance of banking systems and solutions. I work with Java and Spring Boot, contributing to feature implementation, API development, and the delivery of robust and scalable solutions.',
+    },
+    stack: [
+      { name: 'Java', icon: SiOpenjdk },
+      { name: 'Spring Boot', icon: SiSpringboot },
+    ],
+    startYear: 2026,
+    endYear:   null,
   },
 ]
+
+/** Current year, used as the end bound for ongoing roles. */
+const currentYear = new Date().getFullYear()
+
+/** True when the role was active at any point during `year`. */
+export function coversYear(experience: Experience, year: number): boolean {
+  const end = experience.endYear ?? Math.max(currentYear, experience.startYear)
+  return experience.startYear <= year && year <= end
+}
+
+/** Every year covered by at least one role, most recent first. */
+export const experienceYears: number[] = Array.from(
+  new Set(
+    experienceData.flatMap((experience) => {
+      const end = experience.endYear ?? Math.max(currentYear, experience.startYear)
+      const years: number[] = []
+      for (let year = experience.startYear; year <= end; year++) years.push(year)
+      return years
+    }),
+  ),
+).sort((a, b) => b - a)
