@@ -48,3 +48,148 @@
     html { scroll-behavior: auto; }
   }
 }
+
+/* ── Scroll reveal ──
+   Content starts blurred and offset, then settles into place as it
+   scrolls in. Direction and stagger come from the Reveal component. */
+@layer utilities {
+  .reveal {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translate3d(var(--reveal-x, 0), var(--reveal-y, 0), 0);
+    transition:
+      opacity   1.15s cubic-bezier(0.22, 1, 0.36, 1),
+      filter    1.15s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+    will-change: opacity, transform, filter;
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    filter: blur(0);
+    transform: translate3d(0, 0, 0);
+    will-change: auto;
+  }
+
+  /* Never hide content when motion is turned down, or if JS never runs. */
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      opacity: 1;
+      filter: none;
+      transform: none;
+    }
+  }
+}
+
+/* ── Timeline spotlight ──
+   A light travels down the timeline as it scrolls past. Each card gets its
+   own intensity in --spot (0 → 1), set by the TimelineItem from the scroll
+   progress, and everything below just reads that number. */
+@layer utilities {
+  .timeline-glow {
+    position: absolute;
+    left: 50%;
+    top: var(--glow-top, 0%);
+    width: 2px;
+    height: 180px;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 1;
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      var(--color-accent) 45%,
+      var(--color-accent) 55%,
+      transparent
+    );
+    filter: blur(2px);
+    opacity: 0.85;
+  }
+
+  .timeline-glow::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 150px;
+    height: 150px;
+    transform: translate(-50%, -50%);
+    border-radius: 9999px;
+    background: radial-gradient(
+      circle,
+      color-mix(in srgb, var(--color-accent) 22%, transparent),
+      transparent 70%
+    );
+    filter: blur(14px);
+  }
+
+  .spotlight-card {
+    border-color: color-mix(
+      in srgb,
+      var(--color-accent) calc(var(--spot, 0) * 70%),
+      var(--color-line)
+    );
+    box-shadow:
+      0 0 calc(var(--spot, 0) * 46px) calc(var(--spot, 0) * -8px)
+      color-mix(in srgb, var(--color-accent) calc(var(--spot, 0) * 45%), transparent);
+  }
+
+  /* Soft wash of light over the card as the beam goes by. */
+  .spotlight-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: var(--spot, 0);
+    background: radial-gradient(
+      130% 90% at 50% 0%,
+      color-mix(in srgb, var(--color-accent) 14%, transparent),
+      transparent 72%
+    );
+  }
+
+  .spotlight-dot {
+    box-shadow:
+      0 0 calc(var(--spot, 0) * 22px) calc(var(--spot, 0) * 2px)
+      color-mix(in srgb, var(--color-accent) calc(var(--spot, 0) * 70%), transparent);
+    transform: scale(calc(1 + var(--spot, 0) * 0.3));
+    transition: transform 0.3s ease-out;
+  }
+
+  /* With motion turned down the beam is not rendered, so light every card
+     evenly instead of leaving them all dark. */
+  @media (prefers-reduced-motion: reduce) {
+    .spotlight-card,
+    .spotlight-dot {
+      --spot: 0;
+    }
+    .spotlight-card:hover {
+      border-color: var(--color-accent);
+    }
+  }
+}
+
+/* ── Typewriter caret ── */
+@layer utilities {
+  .typewriter-caret {
+    display: inline-block;
+    width: 0.09em;
+    height: 0.95em;
+    margin-left: 0.08em;
+    vertical-align: -0.1em;
+    background: var(--color-accent);
+    animation: caret-blink 1s steps(2, start) infinite;
+  }
+
+  /* Keeps blinking once the line is typed, just more calmly. */
+  .typewriter-caret.is-done {
+    animation-duration: 1.6s;
+  }
+
+  @keyframes caret-blink {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0; }
+  }
+}
