@@ -11,6 +11,7 @@ const navLinks = [
   { href: '#skills',     labelKey: 'nav.skills'   },
   { href: '#experience', labelKey: 'nav.exp'      },
   { href: '#projects',   labelKey: 'nav.projects' },
+  { href: '#education',  labelKey: 'nav.education'},
   { href: '#certs',      labelKey: 'nav.certs'    },
   { href: '#cv',         labelKey: 'nav.resume'   },
 ]

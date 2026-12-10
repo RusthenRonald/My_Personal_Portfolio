@@ -9,21 +9,22 @@ export type Certificate = {
 }
 
 export const certificatesData: Certificate[] = [
-    {
-      year: '2026',
-      name: {
-        pt: 'Diploma de Tecnólogo em Análise e Desenvolvimento de Sistemas',
-        en: 'Associate Degree in Systems Analysis and Development'
-      },
-      issuer: 'Universidade Tiradentes (UNIT)',
-      description: {
-        pt: 'Conclusão do curso superior de Tecnologia em Análise e Desenvolvimento de Sistemas pela Universidade Tiradentes (UNIT), com colação de grau em 30 de julho de 2026. Formação voltada ao desenvolvimento, análise e manutenção de sistemas computacionais, abrangendo conhecimentos em programação, desenvolvimento de software, banco de dados e soluções tecnológicas.',
-        en: 'Completion of the higher education Technology degree in Systems Analysis and Development at Universidade Tiradentes (UNIT), with graduation on July 30, 2026. The program focuses on the development, analysis, and maintenance of computer systems, covering programming, software development, databases, and technology solutions.'
-      },
-      
-      image: '/diploma_borrado.png',
-      link: '#',
-    },
+    // Moved to the Education section — kept here for reference
+    // {
+    //   year: '2026',
+    //   name: {
+    //     pt: 'Diploma de Tecnólogo em Análise e Desenvolvimento de Sistemas',
+    //     en: 'Associate Degree in Systems Analysis and Development'
+    //   },
+    //   issuer: 'Universidade Tiradentes (UNIT)',
+    //   description: {
+    //     pt: 'Conclusão do curso superior de Tecnologia em Análise e Desenvolvimento de Sistemas pela Universidade Tiradentes (UNIT), com colação de grau em 30 de julho de 2026. Formação voltada ao desenvolvimento, análise e manutenção de sistemas computacionais, abrangendo conhecimentos em programação, desenvolvimento de software, banco de dados e soluções tecnológicas.',
+    //     en: 'Completion of the higher education Technology degree in Systems Analysis and Development at Universidade Tiradentes (UNIT), with graduation on July 30, 2026. The program focuses on the development, analysis, and maintenance of computer systems, covering programming, software development, databases, and technology solutions.'
+    //   },
+    //   
+    //   image: '/diploma_borrado.png',
+    //   link: '#',
+    // },
     {
       year:   '2026',
       name:   { pt: 'Proficiência em Inglês – Benchmark Test (B1)', en: 'English Proficiency – Benchmark Test (B1)' },
