@@ -44,20 +44,21 @@ export const projectsData: Project[] = [
     tag:      { pt: 'Fullstack', en: 'Fullstack' },
     gradient: 'linear-gradient(135deg, #2a0f24, #FF3D9A)',
   },
-  {
-    title:    { pt: 'Cordel Moderno', en: 'Modern Cordel' },
-    category: 'front',
-    description: {
-      pt: 'O que é: Cordel Moderno é uma página web front-end, feita em HTML e CSS, que traz a literatura de cordel — tradição popular nordestina — para um formato digital e responsivo. Meu papel: desenvolvimento completo do front-end, cuidando da estrutura em HTML e de toda a estilização em CSS.',
-      en: 'What it is: Modern Cordel is a front-end web page, built with HTML and CSS, that brings cordel literature — a traditional Brazilian folk genre — into a modern, responsive digital format. My role: full front-end development, handling the HTML structure and all the CSS styling.',
-    },
-    image:    '/modern_cordel_image.png',
-    stack:    ['HTML', 'CSS'],
-    link:     'https://rusthenronald.github.io/Projeto-Cordel',
-    repoLink: 'https://github.com/RusthenRonald/Projeto-Cordel',
-    tag:      { pt: 'Front-end', en: 'Front-end' },
-    gradient: 'linear-gradient(135deg, #0f2130, #2ea6ff)',
-  },
+  // Hidden temporarily — Cordel Moderno project, re-add when desired
+  // {
+  //   title:    { pt: 'Cordel Moderno', en: 'Modern Cordel' },
+  //   category: 'front',
+  //   description: {
+  //     pt: 'O que é: Cordel Moderno é uma página web front-end, feita em HTML e CSS, que traz a literatura de cordel — tradição popular nordestina — para um formato digital e responsivo. Meu papel: desenvolvimento completo do front-end, cuidando da estrutura em HTML e de toda a estilização em CSS.',
+  //     en: 'What it is: Modern Cordel is a front-end web page, built with HTML and CSS, that brings cordel literature — a traditional Brazilian folk genre — into a modern, responsive digital format. My role: full front-end development, handling the HTML structure and all the CSS styling.',
+  //   },
+  //   image:    '/modern_cordel_image.png',
+  //   stack:    ['HTML', 'CSS'],
+  //   link:     'https://rusthenronald.github.io/Projeto-Cordel',
+  //   repoLink: 'https://github.com/RusthenRonald/Projeto-Cordel',
+  //   tag:      { pt: 'Front-end', en: 'Front-end' },
+  //   gradient: 'linear-gradient(135deg, #0f2130, #2ea6ff)',
+  // },
   // Hidden temporarily — JotaNunes web project, re-add when back online
   // {
   //   title:    { pt: 'Sistema de Gerenciamento', en: 'Management System' },
