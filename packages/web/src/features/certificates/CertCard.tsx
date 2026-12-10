@@ -14,7 +14,7 @@ export default function CertCard({ cert, lang, onLearnMore }: CertCardProps) {
   return (
     <div
       onClick={() => onLearnMore(cert)}
-      className="group flex flex-col gap-3 p-6 rounded-2xl cursor-pointer
+      className="group flex flex-col gap-3 p-6 rounded-2xl cursor-pointer h-full
         border border-[var(--color-line)] bg-[var(--color-surface)]
         transition-all duration-300
         hover:-translate-y-1 hover:border-[var(--color-accent)]"

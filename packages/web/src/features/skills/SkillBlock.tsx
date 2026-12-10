@@ -9,7 +9,7 @@ interface SkillBlockProps {
 export default function SkillBlock({ block, title }: SkillBlockProps) {
   return (
     <div
-      className="rounded-2xl border border-[var(--color-line)] p-6
+      className="rounded-2xl border border-[var(--color-line)] p-6 h-full
         bg-[var(--color-surface)]
         transition-all duration-300
         hover:-translate-y-1 hover:border-[var(--color-accent)]"
