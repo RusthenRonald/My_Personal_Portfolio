@@ -2,6 +2,7 @@ import { ArrowUpRight, Clock, EyeOff } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { type Project } from './data'
 import { getStackIcon } from './stackIcons'
+import BrandIcon from '../../components/ui/BrandIcon'
 
 function GithubIcon({ size = 15 }: { size?: number }) {
   return (
@@ -34,7 +35,7 @@ export default function ProjectCard({ project, lang, onLearnMore }: ProjectCardP
   return (
     <article
       onClick={() => onLearnMore(project)}
-      className="group flex flex-col rounded-2xl border border-[var(--color-line)]
+      className="group flex flex-col h-full rounded-2xl border border-[var(--color-line)]
         bg-[var(--color-surface)] overflow-hidden cursor-pointer
         transition-all duration-300
         hover:-translate-y-2 hover:border-[var(--color-accent)]"
@@ -90,7 +91,7 @@ export default function ProjectCard({ project, lang, onLearnMore }: ProjectCardP
                 className="inline-flex items-center gap-1.5 font-mono text-[11px] px-2.5 py-1 rounded-md
                   border border-[var(--color-line)] text-[var(--color-muted)]"
               >
-                {Icon && <Icon size={12} />}
+                {Icon && <BrandIcon icon={Icon} name={tech} size={12} />}
                 {tech}
               </span>
             )

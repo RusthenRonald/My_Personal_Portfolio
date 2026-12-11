@@ -4,6 +4,7 @@ import { X, ArrowUpRight, Clock, EyeOff } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { type Project } from './data'
 import { getStackIcon } from './stackIcons'
+import BrandIcon from '../../components/ui/BrandIcon'
 
 interface ProjectModalProps {
   project: Project
@@ -126,7 +127,7 @@ export default function ProjectModal({ project, lang, onClose }: ProjectModalPro
                   className="inline-flex items-center gap-1.5 font-mono text-[11px] px-2.5 py-1 rounded-md
                     border border-[var(--color-line)] text-[var(--color-muted)]"
                 >
-                  {Icon && <Icon size={12} />}
+                  {Icon && <BrandIcon icon={Icon} name={tech} size={12} />}
                   {tech}
                 </span>
               )

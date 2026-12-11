@@ -1,9 +1,11 @@
 import { Download } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import Reveal from '../../components/ui/Reveal'
+import { resumeHrefFor } from './resume'
 
 export default function CV() {
   const { t, i18n } = useTranslation()
-  const resumeHref = i18n.language.startsWith('pt') ? '/curriculo_ofc.pdf' : '/curriculo_ofc_en.pdf'
+  const resumeHref = resumeHrefFor(i18n.language)
 
   return (
     <section id="cv" className="py-24">
@@ -34,7 +36,7 @@ export default function CV() {
 
           <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-10">
 
-            <div className="max-w-xl">
+            <Reveal direction="left" className="max-w-xl">
 
               <div className="inline-flex items-center gap-3 mb-5">
                 <span className="w-6 h-[2px] bg-[var(--color-accent)]" />
@@ -54,9 +56,9 @@ export default function CV() {
                 {t('cv.text')}
               </p>
 
-            </div>
+            </Reveal>
 
-            <div className="shrink-0">
+            <Reveal direction="right" delay={180} className="shrink-0">
               <a
                 href={resumeHref}
                 download
@@ -72,7 +74,7 @@ export default function CV() {
                 <Download size={18} />
                 {t('cv.button')}
               </a>
-            </div>
+            </Reveal>
 
           </div>
         </div>

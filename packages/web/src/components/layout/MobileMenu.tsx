@@ -10,8 +10,9 @@ const links = [
   { href: '#skills',     labelKey: 'nav.skills',   num: '02' },
   { href: '#experience', labelKey: 'nav.exp',      num: '03' },
   { href: '#projects',   labelKey: 'nav.projects', num: '04' },
-  { href: '#certs',      labelKey: 'nav.certs',    num: '05' },
-  { href: '#cv',         labelKey: 'nav.resume',   num: '06' },
+  { href: '#education',  labelKey: 'nav.education', num: '05' },
+  { href: '#certs',      labelKey: 'nav.certs',    num: '06' },
+  { href: '#cv',         labelKey: 'nav.resume',   num: '07' },
 ]
 
 export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {

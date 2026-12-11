@@ -1,19 +1,13 @@
 import { useTranslation } from 'react-i18next'
 import { ArrowRight, Download } from 'lucide-react'
 import PhotoFrame from './PhotoFrame'
-
-const stats = [
-  { value: '2+',  key: 'stats.years'    },
-]
-
-const resumeByLang: Record<string, string> = {
-  en: '/curriculum_en.pdf',
-  pt: '/curriculum.pdf',
-}
+import Reveal from '../../components/ui/Reveal'
+import ExperienceStat from './ExperienceStat'
+import { resumeHrefFor } from './resume'
 
 export default function Hero() {
   const { t, i18n } = useTranslation()
-  const resumeHref = resumeByLang[i18n.language] ?? resumeByLang.en
+  const resumeHref = resumeHrefFor(i18n.language)
 
   return (
     <section
@@ -42,7 +36,7 @@ export default function Hero() {
         <div className="grid grid-cols-1 md:grid-cols-[1.35fr_0.9fr] gap-14 md:gap-20 items-center">
 
           {/* ── Left col ── */}
-          <div>
+          <Reveal direction="up">
 
             {/* eyebrow */}
             <div className="inline-flex items-center gap-2 mb-7">
@@ -111,28 +105,16 @@ export default function Hero() {
 
             {/* stats */}
             <div className="flex flex-wrap gap-10 mt-14 pt-10 border-t border-[var(--color-line)]">
-              {stats.map(({ value, key }) => (
-                <div key={key}>
-                  <div
-                    className="font-display font-bold text-[var(--color-accent)]"
-                    style={{ fontSize: 'clamp(1.8rem, 3vw, 2.2rem)' }}
-                  >
-                    {value}
-                  </div>
-                  <div className="font-mono text-[11px] tracking-[0.1em] uppercase text-[var(--color-muted)] mt-0.5">
-                    {t(key)}
-                  </div>
-                </div>
-              ))}
+              <ExperienceStat />
             </div>
 
-          </div>
+          </Reveal>
 
           {/* ── Right col — photo ── */}
           {/* on mobile it renders above the text via order */}
-          <div className="order-first md:order-last">
+          <Reveal direction="right" delay={220} className="order-first md:order-last">
             <PhotoFrame />
-          </div>
+          </Reveal>
 
         </div>
       </div>

@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { createPortal } from 'react-dom'
-import { X, ArrowUpRight } from 'lucide-react'
+import { X, ArrowUpRight, Eye } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { type Certificate } from './data'
 
@@ -43,14 +43,14 @@ export default function CertModal({ cert, lang, onClose }: CertModalProps) {
         onClick={(e) => e.stopPropagation()}
       >
         <div
-          className="relative h-[250px] flex items-end p-4 overflow-hidden"
+          className="relative h-[250px] flex items-end justify-between gap-3 p-4 overflow-hidden"
           style={{ background: cert.gradient ?? 'linear-gradient(135deg, #1d2a10, #8fbf1a)' }}
         >
           {cert.image && (
             <img
               src={cert.image}
               alt={cert.name[lang]}
-              className="absolute inset-0 w-full h-full object-cover"
+              className="absolute inset-0 w-full h-full object-cover object-top"
             />
           )}
 
@@ -61,6 +61,24 @@ export default function CertModal({ cert, lang, onClose }: CertModalProps) {
           >
             {cert.year}
           </span>
+
+          {cert.image && (
+            <a
+              href={cert.image}
+              target="_blank"
+              rel="noopener noreferrer"
+              title={t('certs.viewFullPhoto')}
+              className="relative z-10 inline-flex items-center gap-1.5 shrink-0
+                font-semibold text-[11px] px-3 py-1.5 rounded-full
+                transition-transform duration-200 hover:scale-105
+                focus-visible:outline-2 focus-visible:outline-offset-2
+                focus-visible:outline-white"
+              style={{ background: 'rgba(255,255,255,0.92)', color: '#0A0A0B' }}
+            >
+              <Eye size={14} />
+              {t('certs.viewFullPhoto')}
+            </a>
+          )}
 
           <button
             onClick={onClose}
@@ -89,8 +107,8 @@ export default function CertModal({ cert, lang, onClose }: CertModalProps) {
             </p>
           </div>
 
-          <div className="flex items-center gap-4 mt-6">
-            {cert.link && cert.link !== '#' ? (
+          {cert.link && cert.link !== '#' && (
+            <div className="flex items-center gap-4 mt-6">
               <a
                 href={cert.link}
                 target="_blank"
@@ -102,20 +120,8 @@ export default function CertModal({ cert, lang, onClose }: CertModalProps) {
                 {t('certs.credential')}
                 <ArrowUpRight size={15} />
               </a>
-            ) : cert.image ? (
-              <a
-                href={cert.image}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5
-                  font-semibold text-sm text-[var(--color-accent)]
-                  transition-all duration-200 hover:gap-2.5"
-              >
-                {t('certs.viewPhoto')}
-                <ArrowUpRight size={15} />
-              </a>
-            ) : null}
-          </div>
+            </div>
+          )}
         </div>
       </div>
     </div>,

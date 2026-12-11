@@ -4,6 +4,7 @@
     "skills":   "Skills",
     "exp":      "Experience",
     "projects": "Projects",
+    "education": "Education",
     "certs":    "Certificates",
     "resume":   "curriculum"
   },
@@ -17,7 +18,16 @@
       "badge":    "Rusthen Ronald"
   },
     "stats": {
-      "years":    "Years experience",
+      "experience":  "Of experience",
+      "yearUnit_one":    "year",
+      "yearUnit_other":  "years",
+      "monthUnit_one":   "month",
+      "monthUnit_other": "months",
+      "yearsCount_one":    "{{count}} year",
+      "yearsCount_other":  "{{count}} years",
+      "monthsCount_one":   "{{count}} month",
+      "monthsCount_other": "{{count}} months",
+      "and": " and ",
       "technologies": "Technologies"
   },
    "about": {
@@ -44,7 +54,8 @@
   "experience": {
     "eyebrow": "Journey",
     "title":   "Professional experience",
-    "present": "present"
+    "present": "present",
+    "allYears": "All"
   },
   "projects": {
     "eyebrow":  "Work",
@@ -57,11 +68,21 @@
     "coldStart":   "Free server, may take up to 1 min to wake up",
     "unavailable": "Currently unavailable"
   },
+  "education": {
+    "eyebrow":      "Education",
+    "title":        "Degrees and studies in progress",
+    "ongoing":      "In progress",
+    "completed":    "Completed",
+    "viewDiploma":  "View diploma",
+    "learnMore":    "Learn more",
+    "close":        "Close"
+  },
   "certs": {
     "eyebrow":    "Education",
     "title":      "Certificates & courses",
     "credential": "View credential",
     "viewPhoto": "View certificate",
+    "viewFullPhoto": "View full photo",
     "learnMore":  "Learn more",
     "close":      "Close",
     "noDescription": "No description added yet."

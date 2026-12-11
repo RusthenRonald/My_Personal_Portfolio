@@ -4,6 +4,7 @@
         "skills": "Habilidades",
         "exp": "Experiência",
         "projects": "Projetos",
+        "education": "Formação",
         "certs": "Certificados",
         "resume": "Currículo"
     },
@@ -17,7 +18,16 @@
         "badge":    "Rusthen Ronald"
     },
     "stats": {
-        "years":    "Anos de experiência",
+        "experience":  "De experiência",
+        "yearUnit_one":    "ano",
+        "yearUnit_other":  "anos",
+        "monthUnit_one":   "mês",
+        "monthUnit_other": "meses",
+        "yearsCount_one":    "{{count}} ano",
+        "yearsCount_other":  "{{count}} anos",
+        "monthsCount_one":   "{{count}} mês",
+        "monthsCount_other": "{{count}} meses",
+        "and": " e ",
         "technologies": "Tecnologias"
     },
      "about": {
@@ -44,7 +54,8 @@
     "experience": {
         "eyebrow": "Trajetória",
         "title":   "Experiência profissional",
-        "present": "atual"
+        "present": "atual",
+        "allYears": "Todos"
     },
     "projects": {
         "eyebrow":  "Trabalhos",
@@ -57,11 +68,21 @@
         "coldStart":   "Servidor gratuito, pode levar até 1 min para acordar",
         "unavailable": "Indisponível no momento"
     },
+    "education": {
+        "eyebrow":      "Formação acadêmica",
+        "title":        "Formações e cursos em andamento",
+        "ongoing":      "Cursando",
+        "completed":    "Concluído",
+        "viewDiploma":  "Ver diploma",
+        "learnMore":    "Saiba mais",
+        "close":        "Fechar"
+    },
     "certs": {
         "eyebrow":    "Formação",
         "title":      "Certificados & cursos",
         "credential": "Ver credencial",
         "viewPhoto": "Visualizar certificado",
+        "viewFullPhoto": "Ver foto completa",
         "learnMore":  "Saiba mais",
         "close":      "Fechar",
         "noDescription": "Nenhuma descrição adicionada ainda."

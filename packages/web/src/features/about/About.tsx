@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import SectionHeader from '../../components/ui/SectionHeader'
+import Reveal from '../../components/ui/Reveal'
 import { aboutData } from './data'
 
 const cardKeys = ['name', 'role', 'location', 'langs', 'status'] as const
@@ -22,15 +23,17 @@ export default function About() {
     <section id="about" className="py-24">
       <div className="max-w-[1120px] mx-auto px-7">
 
-        <SectionHeader
-          eyebrow={t('about.eyebrow')}
-          title={t('about.title')}
-        />
+        <Reveal>
+          <SectionHeader
+            eyebrow={t('about.eyebrow')}
+            title={t('about.title')}
+          />
+        </Reveal>
 
         <div className="grid grid-cols-1 md:grid-cols-[1.4fr_1fr] gap-14 items-start">
 
           {/* ── Bio text ── */}
-          <div className="flex flex-col gap-5">
+          <Reveal direction="left" className="flex flex-col gap-5">
             {bio.map((paragraph, i) => (
               <p
                 key={i}
@@ -40,12 +43,15 @@ export default function About() {
                 {paragraph}
               </p>
             ))}
-          </div>
+          </Reveal>
 
           {/* ── Info card ── */}
-          <aside
-            className="rounded-2xl border border-[var(--color-line)] overflow-hidden"
-            style={{ background: 'var(--color-surface)' }}
+          <Reveal
+            as="aside"
+            direction="right"
+            delay={180}
+            className="rounded-2xl border border-[var(--color-line)] overflow-hidden
+              bg-[var(--color-surface)]"
           >
             {cardKeys.map((key, i) => (
               <div
@@ -67,7 +73,7 @@ export default function About() {
                 </span>
               </div>
             ))}
-          </aside>
+          </Reveal>
 
         </div>
       </div>
