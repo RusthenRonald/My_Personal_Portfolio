@@ -14,5 +14,9 @@ export const aboutData = {
     role:     'Software Developer',
     location: 'Sergipe, Brazil',
     langs:    'Portuguese, English',
+    education: {
+      pt: 'Análise e Desenvolvimento de Sistemas',
+      en: 'Systems Analysis and Development',
+    },
   },
 }
