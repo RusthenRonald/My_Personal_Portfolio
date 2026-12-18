@@ -38,8 +38,8 @@ export const experienceData: Experience[] = [
     company:  'SergipeTec',
     location: 'Aracaju, Sergipe',
     description: {
-      pt: 'Como trainee no SergipeTec, participei do desenvolvimento de um sistema de detecção de fraudes para o Banese, utilizando Python, FastAPI, React e Machine Learning. Atuei no desenvolvimento de funcionalidades, análise de dados e otimização de código, adquirindo experiência em desenvolvimento full stack.',
-      en: 'As a trainee at SergipeTec, I contributed to the development of a fraud detection system for Banese using Python, FastAPI, React, and Machine Learning. I worked on feature development, data analysis, and code optimization, gaining hands-on experience in full-stack development.',
+      pt: 'Como trainee no SergipeTec, integrei o time responsável por um sistema de detecção de fraudes para o Banese. Atuei na construção de funcionalidades ponta a ponta, na análise dos dados que sustentavam a detecção e na otimização de código já existente. Foi onde acompanhei pela primeira vez um produto inteiro, do processamento dos dados até a interface que o usuário final enxerga.',
+      en: 'As a trainee at SergipeTec, I joined the team behind a fraud detection system for Banese. I built features end to end, analysed the data the detection relied on, and improved existing code. It was where I first followed a whole product through, from the data processing to the interface the end user sees.',
     },
     stack: [
       { name: 'Python', icon: SiPython },
