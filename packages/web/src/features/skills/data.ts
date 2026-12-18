@@ -15,7 +15,6 @@ import {
   SiShopify,
   SiStorybook,
   SiTailwindcss,
-  SiTypescript,
   SiVite,
 } from 'react-icons/si'
 import { FaCss3Alt } from 'react-icons/fa6'
@@ -40,7 +39,6 @@ export const skillsData: SkillCategory[] = [
       { name: 'HTML',         icon: SiHtml5 },
       { name: 'CSS',          icon: FaCss3Alt },
       { name: 'JavaScript',   icon: SiJavascript },
-      { name: 'TypeScript',   icon: SiTypescript },
       { name: 'React',        icon: SiReact },
       { name: 'React Native', icon: SiReact },
       { name: 'Vite',         icon: SiVite },
