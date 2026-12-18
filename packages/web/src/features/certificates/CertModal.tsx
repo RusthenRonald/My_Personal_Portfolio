@@ -64,7 +64,8 @@ export default function CertModal({ cert, lang, onClose }: CertModalProps) {
 
           {cert.image && (
             <a
-              href={cert.image}
+              // The preview is a downscaled WebP; the link opens the original.
+              href={cert.imageFull ?? cert.image}
               target="_blank"
               rel="noopener noreferrer"
               title={t('certs.viewFullPhoto')}

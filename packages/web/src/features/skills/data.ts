@@ -1,5 +1,5 @@
 import { type IconType } from 'react-icons'
-import { Braces, FolderTree, Layers, Webhook } from 'lucide-react'
+import { Braces, FolderTree, Layers, Layers3, Webhook, Repeat } from 'lucide-react'
 import {
   SiDocker,
   SiFastapi,
@@ -15,7 +15,6 @@ import {
   SiShopify,
   SiStorybook,
   SiTailwindcss,
-  SiTypescript,
   SiVite,
 } from 'react-icons/si'
 import { FaCss3Alt } from 'react-icons/fa6'
@@ -40,7 +39,6 @@ export const skillsData: SkillCategory[] = [
       { name: 'HTML',         icon: SiHtml5 },
       { name: 'CSS',          icon: FaCss3Alt },
       { name: 'JavaScript',   icon: SiJavascript },
-      { name: 'TypeScript',   icon: SiTypescript },
       { name: 'React',        icon: SiReact },
       { name: 'React Native', icon: SiReact },
       { name: 'Vite',         icon: SiVite },
@@ -84,6 +82,14 @@ export const skillsData: SkillCategory[] = [
     items: [
       { name: 'MVVM', icon: Layers },
       { name: 'FSD',  icon: FolderTree },
+      { name: 'Layered Architecture', icon: Layers3 },
+    ],
+  },
+  {
+    key:   'agile',
+    tag:   'agile',
+    items: [
+      { name: 'Scrum', icon: Repeat },
     ],
   },
 ]

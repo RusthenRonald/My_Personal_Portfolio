@@ -3,7 +3,7 @@ import SectionHeader from '../../components/ui/SectionHeader'
 import Reveal from '../../components/ui/Reveal'
 import { aboutData } from './data'
 
-const cardKeys = ['name', 'role', 'location', 'langs', 'status'] as const
+const cardKeys = ['name', 'role', 'location', 'langs', 'education'] as const
 
 export default function About() {
   const { t, i18n } = useTranslation()
@@ -15,8 +15,8 @@ export default function About() {
     name:     aboutData.card.name,
     role:     aboutData.card.role,
     location: aboutData.card.location,
-    langs:    aboutData.card.langs,
-    status:   t('about.card.available'), 
+    langs:     aboutData.card.langs,
+    education: aboutData.card.education[lang] ?? aboutData.card.education.pt,
   }
 
   return (
@@ -62,13 +62,7 @@ export default function About() {
                 <span className="font-mono text-[11px] tracking-[0.08em] uppercase text-[var(--color-muted)] shrink-0">
                   {t(`about.card.${key}`)}
                 </span>
-                <span
-                  className={`font-semibold text-sm text-right
-                    ${key === 'status' ? 'text-[var(--color-accent)]' : 'text-[var(--color-text)]'}`}
-                >
-                  {key === 'status' && (
-                    <span className="inline-block w-2 h-2 rounded-full bg-[var(--color-accent)] mr-2 animate-pulse" />
-                  )}
+                <span className="font-semibold text-sm text-right text-[var(--color-text)]">
                   {cardValues[key]}
                 </span>
               </div>

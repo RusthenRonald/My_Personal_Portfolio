@@ -16,7 +16,13 @@ export default function PhotoFrame() {
                 style={{ boxShadow: '0 20px 50px -20px rgba(0,0,0,0.7)' }}
                 >
 
-                    <img src="/rusthen_professional_photo.png" alt="Rusthen Ronald" className="w-full h-full object-cover object-top" />
+                    {/* Portrait photo in a square frame: anchoring at 25% keeps the face
+                        centred — `top` leaves dead space, `center` crops the head. */}
+                    <img
+                        src="/rusthen-professional-photo.jpeg"
+                        alt="Rusthen Ronald"
+                        className="w-full h-full object-cover object-[center_25%]"
+                    />
                 
                 <div
                     className="w-full h-full flex flex-col items-center justify-center gap-3

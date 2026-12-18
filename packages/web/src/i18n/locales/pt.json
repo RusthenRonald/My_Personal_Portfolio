@@ -4,7 +4,6 @@
         "skills": "Habilidades",
         "exp": "Experiência",
         "projects": "Projetos",
-        "education": "Formação",
         "certs": "Certificados",
         "resume": "Currículo"
     },
@@ -12,6 +11,7 @@
         "eyebrow":  "Portfolio - Sergipe, Brasil",
         "role":     "Desenvolvedor de Software",
         "lede":     "Desenvolvedor de Software com atuação em equipes internacionais e foco em interfaces modernas, performáticas e intuitivas.",
+        "studying": "Pós-graduando em Inteligência Artificial e em Ciência de Dados.",
         "cta1":     "Ver meu trabalho",
         "cta2":     "Baixar currículo",
         "photo":    "Adicione sua foto aqui",
@@ -38,8 +38,7 @@
         "role":     "Função",
         "location": "Local",
         "langs":    "Idiomas",
-        "status":   "Status",
-        "available":"Disponível"
+        "education":"Formação"
         }
     },
     "skills": {
@@ -49,7 +48,8 @@
         "back":    "Back-end",
         "db":      "Banco de dados",
         "tools":   "Ferramentas",
-        "architecture": "Arquitetura"
+        "architecture": "Arquitetura",
+        "agile": "Metodologia ágil"
     },
     "experience": {
         "eyebrow": "Trajetória",
@@ -68,20 +68,18 @@
         "coldStart":   "Servidor gratuito, pode levar até 1 min para acordar",
         "unavailable": "Indisponível no momento"
     },
-    "education": {
-        "eyebrow":      "Formação acadêmica",
-        "title":        "Formações e cursos em andamento",
-        "ongoing":      "Cursando",
-        "completed":    "Concluído",
-        "viewDiploma":  "Ver diploma",
-        "learnMore":    "Saiba mais",
-        "close":        "Fechar"
-    },
     "certs": {
         "eyebrow":    "Formação",
         "title":      "Certificados & cursos",
         "credential": "Ver credencial",
         "viewPhoto": "Visualizar certificado",
+        "showMore": "Exibir mais",
+        "filters": {
+            "all":       "Todos",
+            "events":    "Eventos",
+            "languages": "Idiomas",
+            "training":  "Formação"
+        },
         "viewFullPhoto": "Ver foto completa",
         "learnMore":  "Saiba mais",
         "close":      "Fechar",
