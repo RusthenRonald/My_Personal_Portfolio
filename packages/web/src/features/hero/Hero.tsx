@@ -74,6 +74,17 @@ export default function Hero() {
               {t('hero.lede')}
             </p>
 
+            {/* currently studying */}
+            <p className="mt-5 inline-flex items-start gap-2.5 text-sm text-[var(--color-muted)]">
+              <span className="relative flex w-2 h-2 mt-1.5 shrink-0">
+                <span className="absolute inline-flex w-full h-full rounded-full
+                  bg-[var(--color-accent)] opacity-70 animate-ping" />
+                <span className="relative inline-flex w-2 h-2 rounded-full
+                  bg-[var(--color-accent)]" />
+              </span>
+              {t('hero.studying')}
+            </p>
+
             {/* CTAs */}
             <div className="flex flex-wrap gap-3 mt-9">
               <a
