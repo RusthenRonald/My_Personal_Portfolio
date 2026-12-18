@@ -6,7 +6,6 @@ import Skills from './features/skills/Skills'
 import Experience from './features/experience/Experience'
 import Projects from './features/projects/Projects'
 import Certificates from './features/certificates/Certificates'
-import Education from './features/education/Education'
 import Footer from './components/layout/Footer'
 import CV from './features/hero/CV'
 import Contact from './features/contact/Contact'
@@ -35,7 +34,6 @@ function App() {
           <Skills />
           <Experience />
           <Projects />
-          <Education />
           <Certificates />
           <CV />
           <Contact />
