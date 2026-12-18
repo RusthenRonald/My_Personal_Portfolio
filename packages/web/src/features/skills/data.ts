@@ -1,5 +1,5 @@
 import { type IconType } from 'react-icons'
-import { Braces, FolderTree, Layers, Webhook } from 'lucide-react'
+import { Braces, FolderTree, Layers, Layers3, Webhook, Repeat } from 'lucide-react'
 import {
   SiDocker,
   SiFastapi,
@@ -82,6 +82,14 @@ export const skillsData: SkillCategory[] = [
     items: [
       { name: 'MVVM', icon: Layers },
       { name: 'FSD',  icon: FolderTree },
+      { name: 'Layered Architecture', icon: Layers3 },
+    ],
+  },
+  {
+    key:   'agile',
+    tag:   'agile',
+    items: [
+      { name: 'Scrum', icon: Repeat },
     ],
   },
 ]
